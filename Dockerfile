@@ -4,7 +4,7 @@
 # I PDF e le credenziali restano sul server, fuori dall'immagine.
 
 # ---- build del frontend ----
-FROM --platform=$BUILDPLATFORM node:24.22.2-alpine AS build
+FROM --platform=$BUILDPLATFORM node:24.22.3-alpine AS build
 
 WORKDIR /app
 
@@ -22,7 +22,7 @@ RUN npm run build
 
 
 # ---- build personalizzata di Caddy ----
-FROM caddy:2.11.7-builder-alpine AS caddy-build
+FROM caddy:2.11.9-builder-alpine AS caddy-build
 
 # Usa una versione Go aggiornata per includere le correzioni di sicurezza.
 ENV GOTOOLCHAIN=go1.27.3
@@ -36,7 +36,7 @@ RUN xcaddy build v2.11.7 \
 
 
 # ---- immagine runtime ----
-FROM node:24.22.2-alpine AS runtime
+FROM node:24.22.3-alpine AS runtime
 
 COPY --from=caddy-build /usr/bin/caddy /usr/bin/caddy
 
